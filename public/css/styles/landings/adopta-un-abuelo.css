@@ -63,7 +63,25 @@
     display: flex;
 }
 
+.video-container2 {
+    position: relative;
+    width: 59%;
+    max-width: 100%;
+    margin: 0 auto;
+    justify-content: center;
+    display: flex;
+}
+
 #video2 {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    border-radius: 65px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.418);
+}
+
+#video3 {
     width: 100%;
     height: auto;
     display: block;
@@ -92,6 +110,13 @@
 }
 
 .video-container.playing .video-play-button {
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+    transition: all 0.3s ease;
+}
+
+.video-container2.playing .video-play-button {
     background: transparent;
     border-color: transparent;
     color: transparent;
@@ -642,6 +667,10 @@ div#animationdivIcon {
     #video2 {
         width: 73% !important;
     }
+    
+    #video3 {
+        width: 73% !important;
+    }
 
 }
 
@@ -649,6 +678,11 @@ div#animationdivIcon {
 @media (max-width: 575px) {
 
     #video2 {
+        width: 73%;
+        margin: 20px;
+    }
+   
+    #video3 {
         width: 73%;
         margin: 20px;
     }

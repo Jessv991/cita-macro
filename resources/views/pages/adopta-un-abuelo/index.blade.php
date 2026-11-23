@@ -65,14 +65,14 @@
 
                 <div
                     class="col-12 col-lg-4 d-flex justify-content-center justify-content-lg-start align-items-center p-0 mb-5">
-                    <div class="video-container">
-                        <video id="video2" playsinline preload="metadata">
+                    <div class="video-container2">
+                        <video id="video3" playsinline preload="metadata">
                             <source src="{{ asset($data['rutaAsset'] . 'assets/img/adopta-un-abuelo/video2.mp4') }}"
                                 type="video/mp4">
                             Tu navegador no soporta vídeos HTML5.
                         </video>
 
-                        <button id="playButton" class="video-play-button" aria-label="Reproducir vídeo">
+                        <button id="playButton2" class="video-play-button" aria-label="Reproducir vídeo">
                             <i class="fas fa-play"></i>
                         </button>
                     </div>
@@ -184,6 +184,33 @@
     video.addEventListener('ended', function() {
         container.classList.remove('playing');
         playButton.innerHTML = '<i class="fas fa-play"></i>';
+    });
+
+    const video2 = document.getElementById('video3');
+    const playButton2 = document.getElementById('playButton2');
+    const container2 = document.querySelector('.video-container2');
+
+    playButton2.addEventListener('click', function() {
+        if (video2.paused) {
+            video2.play();
+        } else {
+            video2.pause();
+        }
+    });
+
+    video2.addEventListener('play', function() {
+        container2.classList.add('playing');
+        playButton2.innerHTML = '<i class="fas fa-pause"></i>';
+    });
+
+    video2.addEventListener('pause', function() {
+        container2.classList.remove('playing');
+        playButton2.innerHTML = '<i class="fas fa-play"></i>';
+    });
+
+    video2.addEventListener('ended', function() {
+        container2.classList.remove('playing');
+        playButton2.innerHTML = '<i class="fas fa-play"></i>';
     });
 
     document.addEventListener('DOMContentLoaded', function() {
