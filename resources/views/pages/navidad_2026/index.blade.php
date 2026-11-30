@@ -37,8 +37,10 @@
             src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/titulo1.png') }}">
     </div>
     <div class="text_title">
-        <p><span class="fw-light">{{ __('navidad_2026.parrafo-1') }}</span><span class="fw-bold">{{ __('navidad_2026.parrafo-1.1') }}</span>
-            <span class="fw-light">{{ __('navidad_2026.parrafo-1.2') }}</span></p>
+        <p><span class="fw-light">{{ __('navidad_2026.parrafo-1') }}</span><span class="fst-italic"
+                style="font-weight: 550;">{{ __('navidad_2026.parrafo-1.1') }}</span>
+            <span class="fw-light">{{ __('navidad_2026.parrafo-1.2') }}</span>
+        </p>
     </div>
 </div>
 <div class="text-center background_bannerGif">
@@ -55,8 +57,6 @@
         </div>
     @else
         <div class="w-100 justify-content-center align-items-center d-flex flex-column">
-            <img class="d-block mx-auto w-75 h-100"
-                src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/titulo_banner.png') }}">
             <img class="d-block w-75 mb-4"
                 src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/gafas.gif') }}">
             <img class="d-block w-100 mb-4"
@@ -64,10 +64,14 @@
         </div>
     @endif
 </div>
-<div>
-    <img class="d-block w-100"
-        src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/regalo.png') }}">
-</div>
+
+@if ($data['sorteo'] == true)
+    <div>
+        <img class="d-block w-100"
+            src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/regalo.png') }}">
+    </div>
+@else
+@endif
 
 
 <div class="h-100">
