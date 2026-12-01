@@ -689,10 +689,6 @@ label>a:hover {
         text-align: center;
     }
 
-    .mb-5 {
-        margin-bottom: 1rem !important;
-    }
-
     .contenedor-form {
         padding: 12%;
     }
@@ -701,20 +697,5 @@ label>a:hover {
         font-size: 17px;
         padding-left: 12%;
         padding-right: 12%;
-    }
-}
-
-/* 
-    ███████╗ ██████╗ ██████╗ ███╗   ███╗
-    ██╔════╝██╔═══██╗██╔══██╗████╗ ████║
-    █████╗  ██║   ██║██████╔╝██╔████╔██║
-    ██╔══╝  ██║   ██║██╔══██╗██║╚██╔╝██║
-    ██║     ╚██████╔╝██║  ██║██║ ╚═╝ ██║
-    ╚═╝      ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝                                
-    */
-
-@media (min-width: 0px) and (max-width: 480px) {
-    .mb-5 {
-        margin-bottom: 1rem !important;
     }
 }

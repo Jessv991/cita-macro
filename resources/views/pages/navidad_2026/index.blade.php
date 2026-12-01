@@ -31,7 +31,7 @@
             src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/banner.png') }}">
     @endif
 </div>
-<div class="w-100 d-lg-flex flex-column align-items-center text-center">
+<div class="w-100 d-lg-flex flex-column align-items-center text-center mt-5 mb-5">
     <div class="w-100">
         <img class="w-100"
             src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/titulo1.png') }}">
@@ -45,7 +45,7 @@
 </div>
 <div class="text-center background_bannerGif">
     @if ($data['tipo_dispositivo'] != 'mobile')
-        <div class="row ps-5 pe-5 mt-5 mb-5">
+        <div class="row ps-5 pe-5">
             <div class="col-6 justify-content-start align-items-center d-flex">
                 <img class="d-block mx-auto w-auto"
                     src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/banner_gif.png') }}">
@@ -56,10 +56,10 @@
             </div>
         </div>
     @else
-        <div class="w-100 justify-content-center align-items-center d-flex flex-column">
-            <img class="d-block w-75 mb-4"
+        <div class="w-100 justify-content-center align-items-center d-flex flex-column pb-5 pt-5 mb-5">
+            <img class="d-block w-75"
                 src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/gafas.gif') }}">
-            <img class="d-block w-100 mb-4"
+            <img class="d-block w-100"
                 src="{{ asset($data['rutaAsset'] . 'assets/img/navidad_2026/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/banner_gif.png') }}">
         </div>
     @endif
