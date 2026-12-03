@@ -1,0 +1,116 @@
+@include('layouts.header')
+<div class="background-container">
+    <div class="background-item d-flex flex-column align-items-center">
+
+        <div class="boton-flotante d-flex justify-content-end">
+
+            <div class="w-100 d-flex flex-row">
+                <div class="w-50 d-flex justify-content-start align-items-center">
+                    <img class="logo" src="{{ asset($data['rutaAsset'] . 'assets/img/contactologia/logo.png') }}"
+                        alt="Logo">
+                </div>
+                <div class="w-50 d-flex justify-content-end align-items-center me-3">
+                    <a href="#contAllForm" id="diret-form"
+                        class="btn btn-color2">{{ __('form_translation.Pedir_cita') }}</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="w-100 m-banner">
+            <img class="w-100"
+                src="{{ asset($data['rutaAsset'] . 'assets/img/natural_day/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/banner.gif') }}">
+        </div>
+
+        <div class="w-100 d-flex justify-content-center">
+            <img class="titulo_tu_vista2"
+                src="{{ asset($data['rutaAsset'] . 'assets/img/natural_day/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/frase.png') }}">
+        </div>
+
+        <div class="w-100 d-flex flex-column align-items-center text-center">
+            <div class="w-75 p-1 p-lg-5 pt-lg-1 primeros-parrafos1">
+                <p>{{ __('natural_day.parrafo-1') }}</p>
+            </div>
+        </div>
+
+
+        <div class="w-100 flex-column align-items-center text-center">
+            <div class="w-100">
+                <img class="w-100"
+                    src="{{ asset($data['rutaAsset'] . 'assets/img/natural_day/' . $data['tipo_dispositivo'] . '/' . $data['idioma'] . '/descuentos.png') }}">
+            </div>
+        </div>
+
+        <div class="w-100  d-flex align-items-center justify-content-center mt-5 contenedor_form">
+            @include('form.pide_cita')
+        </div>
+
+        <footer class="row w-100 p-0">
+            <?php
+                if($data['tipo_dispositivo']!='mobile') {            
+            ?>
+            <div class="d-flex footer-contact text-center col-12">
+                <a href="{{ route('politicas.privacidad', app()->getLocale()) }}"
+                    class="p-privacity col-4 fw-bold">{{ __('contactologia.Politicas-privacidad') }}</a>
+                <img class="d-block mx-auto logo-N col-4"
+                    src="{{ asset($data['rutaAsset'] . 'assets/img/contactologia/logo-N.png') }}" alt="Logo footer">
+                <a href="{{ route('politicas.cookies', app()->getLocale()) }}"
+                    class="p-cookies col-4 fw-bold">{{ __('contactologia.Politicas-cookies') }}</a>
+            </div>
+            <?php
+                }else{               
+            ?>
+            <div class="d-flex flex-column align-items-center footer-contact text-center mb-5">
+                <img class="d-block mx-auto logo-N mt-5"
+                    src="{{ asset($data['rutaAsset'] . 'assets/img/contactologia/logo-N.png') }}" alt="Logo footer">
+                <a href="{{ route('politicas.privacidad', app()->getLocale()) }}" class="p-privacity mt-2 fw-bold">
+                    {{ __('contactologia.Politicas-privacidad') }}
+                </a>
+                <a href="{{ route('politicas.cookies', app()->getLocale()) }}" class="p-cookies mt-1 fw-bold">
+                    {{ __('contactologia.Politicas-cookies') }}
+                </a>
+            </div>
+            <?php
+                }
+            ?>
+        </footer>
+
+    </div>
+</div>
+
+@include('layouts.footer')
+
+<script>
+    const slides = document.querySelectorAll('.simple-carousel .slide');
+    const indicators = document.querySelectorAll('.simple-carousel .indicator');
+
+    let current = 0;
+
+    function updateSlides() {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active', 'prev', 'next');
+
+            if (i === current) {
+                slide.classList.add('active');
+            } else if (i === (current - 1 + slides.length) % slides.length) {
+                slide.classList.add('prev');
+            } else if (i === (current + 1) % slides.length) {
+                slide.classList.add('next');
+            }
+        });
+
+        indicators.forEach((ind, i) => {
+            ind.classList.toggle('active', i === current);
+        });
+    }
+
+    indicators.forEach((indicator, i) => {
+        indicator.addEventListener('click', () => {
+            current = i;
+            updateSlides();
+        });
+    });
+
+    // Inicializa la vista
+    updateSlides();
+</script>
