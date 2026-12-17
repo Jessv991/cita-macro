@@ -10,11 +10,11 @@
         <div class="col-12" style="background-color: #1b5b4b">
             <div class="row h-100">
                 <div class="col-lg-8 col-12">
-                    @if($data['weblogin'] === 'expertgrupotorrevieja')
+                    {{-- @if($data['weblogin'] === 'expertgrupotorrevieja')
                         <img class="w-100 h-100 active" src="{{ asset($data['rutaAsset'] . 'assets/img/intervision_expert_two_for_one/' . $data['tipo_dispositivo'] . '/es/img.png') }}">
-                    @else
+                    @else --}}
                         <img class="w-100 h-100 active" src="{{ asset($data['rutaAsset'] . 'assets/img/intervision_expert_two_for_one/' . $data['tipo_dispositivo'] . '/es/sorteo.png') }}">
-                    @endif
+                    {{-- @endif --}}
                 </div>
                 <div class="col-lg-4 col-12 mt-lg-0 mt-3">
                     @include('form.pide_cita_intervision')
